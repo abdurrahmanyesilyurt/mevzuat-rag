@@ -1,0 +1,37 @@
+name: mevzuat-rag
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: mevzuat
+      POSTGRES_PASSWORD: mevzuat
+      POSTGRES_DB: mevzuat
+    ports:
+      - "55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mevzuat -d mevzuat"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MEVZUAT_DATABASE_URL: postgresql://mevzuat:mevzuat@db:5432/mevzuat
+      MEVZUAT_EMBEDDING_CACHE_DIR: /models
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - models:/models
+    profiles: ["api"]
+
+volumes:
+  pgdata:
+  models:
