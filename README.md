@@ -17,6 +17,11 @@ say it. Retrieval quality is measured, not assumed: the numbers below come from 
 | **Evaluation** | 72-question golden set (46 single-article, 10 multi-article, 4 explicit-reference, 12 out-of-scope), retrieval metrics per configuration, answer metrics for grounding, citation accuracy and abstention |
 | **Engineering** | FastAPI + CLI, incremental ingest by content hash, Docker Compose, 35 pytest tests (unit + Testcontainers against real pgvector), GitHub Actions |
 
+![Terminal output of a search for "Yıllık izin kaç gün?" listing articles 56, 53 and 57 of the Labour Code with their scores](docs/images/search.png)
+
+*Real output of `mevzuat-rag search` on the five indexed laws (first three hits). Every hit carries the paragraph it can be
+cited as, and its rank in the vector and keyword searches. Article 53, second here, is the one that sets the number of days.*
+
 ## How it works
 
 ```mermaid
